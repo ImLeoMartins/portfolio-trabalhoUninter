@@ -1,0 +1,157 @@
+/* styles.css
+   Tema: escuro com paleta roxa clara.
+   Comentários explicam partes importantes do CSS. */
+
+/* Variáveis de cores */
+:root{
+  --bg:#0f0b12; /* fundo principal (muito escuro) */
+  --surface:#17121a; /* cartão */
+  --text:#eae6ff; /* texto principal */
+  --muted:#bdb0ff; /* texto secundário */
+  --primary:#7c6cf6; /* roxo claro principal */
+  --accent:#b998ff; /* roxo secundário */
+  --glass: rgba(255,255,255,0.03);
+}
+
+/* Reset básico */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(circle at 10% 10%, rgba(124, 108, 246, 0.20), transparent 20%),
+              radial-gradient(circle at 90% 90%, rgba(185, 152, 255, 0.1), transparent 25%),
+              var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+
+/* Container central com espaçamento */
+.container{
+  width:min(1100px,94%);
+  margin:0 auto;
+  padding:2rem 0;
+}
+
+/* Header com navegação fixa no topo */
+.site-header{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  position:sticky;
+  top:0;
+  z-index:50;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding:1rem 0;
+}
+
+/* Marca */
+.brand{
+  font-size:1.1rem;
+  color:var(--primary);
+  letter-spacing:0.6px;
+}
+
+/* Navegação principal */
+.main-nav{
+  display:flex;
+  gap:0.6rem;
+}
+.nav-link{
+  color:var(--muted);
+  text-decoration:none;
+  padding:0.6rem 0.9rem;
+  border-radius:10px;
+  font-size:0.95rem;
+  transition:all .18s ease;
+}
+.nav-link:hover{color:var(--text); transform:translateY(-2px)}
+.nav-link.active{
+  background: linear-gradient(90deg, rgba(124,108,246,0.12), rgba(185,152,255,0.06));
+  color:var(--primary);
+  box-shadow: 0 4px 14px rgba(124,108,246,0.06);
+}
+
+/* Cards (seções) */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+  border:1px solid rgba(255,255,255,0.03);
+  padding:1.6rem;
+  border-radius:12px;
+  margin-bottom:1.25rem;
+  box-shadow: 0 6px 20px rgba(2,0,8,0.5);
+}
+
+.profile-pic {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 15px rgba(124,108,246,0.3);
+}
+
+.profile-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Grid para projetos */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;
+  margin-top:1rem;
+}
+.project{padding:1rem;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+.btn-link{
+  display:inline-block;margin-top:.6rem;padding:.45rem .7rem;border-radius:8px;text-decoration:none;color:var(--text);
+  background: linear-gradient(90deg,var(--primary),var(--accent));
+  font-size:0.9rem;
+}
+
+/* Formulário de contato (apenas layout) */
+.contact-form{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
+.contact-form label{font-size:0.85rem;color:var(--muted)}
+.contact-form input,
+.contact-form textarea{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.03);
+  padding:0.7rem;
+  border-radius:8px;
+  color:var(--text);
+  outline:none;
+}
+.contact-form input:focus,
+.contact-form textarea:focus{
+  box-shadow:0 6px 18px rgba(124,108,246,0.08);
+  border-color:var(--primary);
+}
+
+/* Botão primário */
+.btn{
+  margin-top:.6rem;
+  padding:.7rem 1rem;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  color:#100918;
+  font-weight:600;
+}
+
+/* Rodapé */
+.site-footer{padding:1rem 0;border-top:1px solid rgba(255,255,255,0.03);margin-top:1.4rem}
+.site-footer small{color:var(--muted)}
+
+/* Responsivo */
+@media (max-width:720px){
+  .header-inner{flex-direction:column;align-items:flex-start;gap:.7rem}
+  .main-nav{width:100%;display:flex;flex-wrap:wrap;gap:.4rem}
+}
